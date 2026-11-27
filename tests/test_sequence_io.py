@@ -158,9 +158,11 @@ class TestEdgeCases:
     
     def test_whitespace_in_fasta(self):
         """Test that whitespace in sequence is handled."""
-        fasta = ">seq1\nATGC   \n  GATC  "
-        records = parse_fasta(fasta)
-        assert records[0].sequence == "ATGC   GATC  "
+        for fasta in (">seq1\nATGC   \n  GATC  ",
+                      ">seq1\nAT GC\nGA TC",
+                      ">seq1\n\tATGC\t\r\nGATC\r\n"):
+            records = parse_fasta(fasta)
+            assert records[0].sequence in ("ATGCGATC",)
 
 
 # Run with: pytest tests/test_sequence_io.py -v
