@@ -604,3 +604,12 @@ def find_orfs_comprehensive(sequence: str,
         "partial_orfs": partial_orfs,
         "statistics": stats
     }
+
+
+def find_orfs(sequence: str, min_length: int = 75) -> list:
+    """Return the complete ORFs of a DNA sequence as a list of dicts.
+
+    Thin wrapper over find_orfs_comprehensive, kept for the documented
+    API (docs/api_documentation.md) and existing tests.
+    """
+    return find_orfs_comprehensive(sequence, min_length=min_length)["complete_orfs"]
