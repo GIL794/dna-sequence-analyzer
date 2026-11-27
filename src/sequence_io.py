@@ -125,7 +125,7 @@ def parse_fasta(fasta_string: str) -> List[SequenceRecord]:
             current_seq = []
         else:
             # Accumulate sequence
-            current_seq.append(line)
+            current_seq.append(''.join(line.split()))
     
     # Save last record
     if current_id:
@@ -221,4 +221,3 @@ def robust_sequence_validator(sequence: str, strict: bool = True) -> dict:
     
     return {'is_valid': True, 'cleaned_sequence': cleaned, 
             'warnings': warnings, 'errors': errors}
-
