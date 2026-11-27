@@ -22,6 +22,7 @@ from .sequence_analysis import (
     get_complement,
     get_reverse_complement,
     find_orfs_comprehensive,
+    find_orfs,
     transcribe_dna_to_rna,
     translate_sequence,
     find_motif
